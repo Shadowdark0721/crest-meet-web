@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="New Crest: avisos de reuniones que insisten hasta confirmar.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="New Crest">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/Icon-192.png">
+
+  <title>New Crest</title>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #050505;
+      color: #F2F3F5;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #crest-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #050505;
+      transition: opacity 240ms ease;
+    }
+    #crest-loader img {
+      width: 96px;
+      height: 96px;
+    }
+    #crest-loader span {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #E6E8EB, #9CA3AB);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #crest-loader small {
+      color: #9AA0A8;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="crest-loader">
+    <img src="icons/Icon-192.png" alt="New Crest">
+    <span>New Crest</span>
+    <small>Preparando tus reuniones</small>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('crest-loader');
+      if (!loader) {
+        return;
+      }
+      loader.style.opacity = '0';
+      setTimeout(function () {
+        loader.remove();
+      }, 260);
+    });
+  </script>
+</body>
+</html>
